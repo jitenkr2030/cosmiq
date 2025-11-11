@@ -1,0 +1,147 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cosmiq-backend
+  labels:
+    app: cosmiq
+    component: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cosmiq
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: cosmiq
+        component: backend
+    spec:
+      containers:
+      - name: backend
+        image: cosmiq/backend:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: redis-url
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: secret-key
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: openai-api-key
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cosmiq-frontend
+  labels:
+    app: cosmiq
+    component: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cosmiq
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: cosmiq
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: cosmiq/frontend:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: VITE_API_URL
+          value: "https://api.cosmiq.com"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cosmiq-celery
+  labels:
+    app: cosmiq
+    component: celery
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cosmiq
+      component: celery
+  template:
+    metadata:
+      labels:
+        app: cosmiq
+        component: celery
+    spec:
+      containers:
+      - name: celery
+        image: cosmiq/backend:latest
+        command: ["celery", "-A", "celery_app", "worker", "--loglevel=info"]
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: database-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: cosmiq-secrets
+              key: redis-url
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"

@@ -1,0 +1,6 @@
+user_id,prediction_id,actual_outcome,prediction_accuracy,feedback_score
+1,1,1,0.9,4.5
+2,2,0,0.7,3.2
+3,3,1,0.8,4.1
+4,4,1,0.95,4.8
+5,5,0,0.6,2.9

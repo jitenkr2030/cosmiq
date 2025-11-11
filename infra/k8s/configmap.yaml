@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cosmiq-config
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "INFO"
+  CORS_ORIGINS: "https://cosmiq.com,https://www.cosmiq.com"
+  RATE_LIMIT_REQUESTS: "100"
+  RATE_LIMIT_WINDOW: "60"
+  CACHE_TTL: "3600"
+  MAX_CHARTS_PER_USER: "100"
+  MAX_PREDICTIONS_PER_DAY: "10"
+  CHART_COMPUTE_TIMEOUT: "300"
+  CELERY_TASK_TIMEOUT: "600"

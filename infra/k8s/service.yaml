@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cosmiq-backend-service
+  labels:
+    app: cosmiq
+    component: backend
+spec:
+  selector:
+    app: cosmiq
+    component: backend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cosmiq-frontend-service
+  labels:
+    app: cosmiq
+    component: frontend
+spec:
+  selector:
+    app: cosmiq
+    component: frontend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 3000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cosmiq-redis-service
+  labels:
+    app: cosmiq
+    component: redis
+spec:
+  selector:
+    app: cosmiq
+    component: redis
+  ports:
+  - protocol: TCP
+    port: 6379
+    targetPort: 6379
+  type: ClusterIP

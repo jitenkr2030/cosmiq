@@ -1,0 +1,11 @@
+planet,longitude,latitude,speed,retrograde,house,sign,element,modality
+sun,45.2,1.5,0.95,False,2,taurus,earth,fixed
+moon,120.8,3.2,12.3,False,7,leo,fire,fixed
+mercury,30.5,0.8,1.2,True,1,taurus,earth,fixed
+venus,15.7,1.1,0.8,False,1,aries,fire,cardinal
+mars,200.3,1.8,0.6,False,8,libra,air,cardinal
+jupiter,180.5,0.5,0.2,False,6,virgo,earth,mutable
+saturn,300.2,2.1,0.1,False,11,aquarius,air,fixed
+uranus,45.8,0.3,0.05,False,2,taurus,earth,fixed
+neptune,330.1,1.2,0.03,False,11,aquarius,air,fixed
+pluto,270.5,3.2,0.02,False,9,sagittarius,fire,mutable
